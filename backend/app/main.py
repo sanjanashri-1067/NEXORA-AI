@@ -36,6 +36,7 @@ def get_incidents(db: Annotated[Session, Depends(get_db)]):
             "severity": record.severity,
             "service": record.service,
             "source": record.source,
+            "assigned_agent": record.assigned_agent,
             "created_at": record.created_at,
         }
         for record in records
@@ -62,6 +63,7 @@ def get_incident(
         "severity": record.severity,
         "service": record.service,
         "source": record.source,
+        "assigned_agent": record.assigned_agent,
         "created_at": record.created_at,
     }
 
@@ -100,6 +102,7 @@ def update_incident(
         "severity": record.severity,
         "service": record.service,
         "source": record.source,
+        "assigned_agent": record.assigned_agent,
         "created_at": record.created_at,
     }
 
@@ -151,7 +154,12 @@ def create_incident(
         "message": "Incident created successfully",
         "incident": {
             "id": db_incident.id,
-            **incident.model_dump(),
+            "title": incident.title,
+            "description": incident.description,
+            "severity": incident.severity,
+            "service": incident.service,
+            "source": incident.source,
+            "assigned_agent": db_incident.assigned_agent,
             "created_at": db_incident.created_at,
         },
     }
